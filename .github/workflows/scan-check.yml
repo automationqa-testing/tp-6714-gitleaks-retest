@@ -1,0 +1,17 @@
+name: scan-check
+on: [push, workflow_dispatch]
+jobs:
+  gitleaks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Run gitleaks 8.18.2 the way the platform does
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.18.2/gitleaks_8.18.2_linux_x64.tar.gz | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --report-format json --report-path /tmp/git.json || true
+          /tmp/gitleaks detect --source . --no-git --report-format json --report-path /tmp/head.json || true
+          jq -r '.[] | "git  \(.RuleID)  \(.File):\(.StartLine)"' /tmp/git.json
+          jq -r '.[] | "head \(.RuleID)  \(.File):\(.StartLine)"' /tmp/head.json
+          echo "RESULT git_findings=$(jq length /tmp/git.json) git_rules=$(jq '[.[].RuleID]|unique|length' /tmp/git.json) head_findings=$(jq length /tmp/head.json)"
+          test "$(jq length /tmp/git.json)" -gt 0
