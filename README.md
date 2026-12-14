@@ -1,6 +1,6 @@
 # TP-6714 retest project
 
-Small JavaScript project (plus one Python file) with **fake** planted secrets. The values are random and work nowhere.
+Small JavaScript project with **fake** planted secrets. The values are random and work nowhere.
 
 ## The bug
 
