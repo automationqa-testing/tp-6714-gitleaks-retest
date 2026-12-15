@@ -33,3 +33,5 @@ Checked with gitleaks 8.18.2 (the version in the platform catalog) by the `scan-
 | Findings | 4 | 3 |
 | Distinct rules | 3 | 3 |
 | History-only findings | 1 | not reported |
+
+<!-- dummy commit 2026-12-15 to re-run the scan -->
